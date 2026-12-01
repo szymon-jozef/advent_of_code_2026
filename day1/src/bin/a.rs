@@ -1,14 +1,10 @@
 use std::{
     fs::read_to_string,
-    path::{Path, PathBuf},
+    path::Path,
 };
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let path: PathBuf = std::path::absolute(file!())?
-        .parent()
-        .unwrap_or(Path::new("."))
-        .join(Path::new("../input_a.txt"));
-    println!("Path: {:?}", path);
+    let path: &Path = Path::new("assets/day1/input.txt");
     let content: String = read_to_string(path).expect("Couldn't find specified path");
 
     let mut elements: Vec<u32> = vec![];
